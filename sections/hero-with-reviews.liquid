@@ -1,0 +1,289 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+{{ 'section-hero-with-reviews.css' | asset_url | stylesheet_tag }}
+{{ 'section-hero-with-reviews.js' | asset_url | script_tag }}
+
+{%- style -%}
+  .hero-reviews-section-{{ section.id }} {
+    padding-top: {{ section.settings.mobile_padding_top }}px;
+    padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .hero-reviews-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {%- if section.settings.background_image != blank -%}
+    .hero-reviews-section-{{ section.id }} .hero-reviews__background {
+      background-image: url('{{ section.settings.background_image | image_url: width: 1920 }}');
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+<div class="hero-reviews-section-{{ section.id }} hero-reviews-section" id="HeroReviews-{{ section.id }}">
+  <div class="hero-reviews__background"></div>
+  
+  <div class="hero-reviews__container page-width">
+    <div class="hero-reviews__content">
+      <div class="hero-reviews__left">
+        {%- if section.settings.title != blank -%}
+          <h1 class="hero-reviews__title">
+            {{ section.settings.title }}
+          </h1>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <p class="hero-reviews__description">
+            {{ section.settings.description }}
+          </p>
+        {%- endif -%}
+
+        {%- if section.settings.button_title != blank -%}
+          <a href="{{ section.settings.button_link | default: '#' }}" class="hero-reviews__button">
+            {{ section.settings.button_title }}
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.sublink_text != blank -%}
+          <a href="{{ section.settings.sublink_url | default: '#' }}" class="hero-reviews__sublink">
+            {{ section.settings.sublink_text }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="hero-reviews__right">
+        {%- if section.settings.main_image != blank -%}
+          <div class="hero-reviews__image-wrapper">
+            {{
+              section.settings.main_image
+              | image_url: width: 1200
+              | image_tag:
+                loading: 'lazy',
+                width: section.settings.main_image.width,
+                height: section.settings.main_image.height,
+                class: 'hero-reviews__image'
+            }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="hero-reviews__testimonials">
+        <div class="hero-reviews__testimonials-separator"></div>
+        
+        <div class="swiper hero-reviews__swiper" id="HeroReviewsSwiper-{{ section.id }}">
+          <div class="swiper-wrapper">
+            {%- for block in section.blocks -%}
+              <div class="swiper-slide hero-reviews__slide" {{ block.shopify_attributes }}>
+                <div class="hero-reviews__review">
+                  {%- if block.settings.review_title != blank -%}
+                    <h3 class="hero-reviews__review-title">{{ block.settings.review_title }}</h3>
+                  {%- endif -%}
+
+                  <div class="hero-reviews__review-meta">
+                    <div class="hero-reviews__review-stars">
+                      {%- assign rating = block.settings.review_count | default: 5 -%}
+                      {%- for i in (1..5) -%}
+                        <span class="hero-reviews__star {% if i <= rating %}hero-reviews__star--filled{% endif %}">★</span>
+                      {%- endfor -%}
+                    </div>
+                    <span class="hero-reviews__review-separator">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="8" height="7" viewBox="0 0 8 7" fill="none">
+                        <path d="M8 5.255V1.77641C7.04201 2.35992 5.93132 2.72257 4.7707 2.8308C4.9023 1.81111 5.32695 0.837217 6.00501 0H2.02991C2.6967 0.838344 3.11111 1.81032 3.23478 2.82599C2.06957 2.71081 0.956695 2.3392 0 1.74582V5.22447C0.95799 4.64096 2.06868 4.27832 3.2293 4.17009C3.09754 5.18947 2.6729 6.16304 1.99499 7H5.97009C5.30344 6.16189 4.88905 5.19022 4.76522 4.17483C5.93043 4.29001 7.04331 4.66162 8 5.255Z" fill="#9333EA"/>
+                      </svg>
+                    </span>
+                    {%- if block.settings.review_author != blank -%}
+                      <span class="hero-reviews__review-author">{{ block.settings.review_author }}</span>
+                    {%- endif -%}
+                    <span class="hero-reviews__review-separator">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="8" height="7" viewBox="0 0 8 7" fill="none">
+                        <path d="M8 5.255V1.77641C7.04201 2.35992 5.93132 2.72257 4.7707 2.8308C4.9023 1.81111 5.32695 0.837217 6.00501 0H2.02991C2.6967 0.838344 3.11111 1.81032 3.23478 2.82599C2.06957 2.71081 0.956695 2.3392 0 1.74582V5.22447C0.95799 4.64096 2.06868 4.27832 3.2293 4.17009C3.09754 5.18947 2.6729 6.16304 1.99499 7H5.97009C5.30344 6.16189 4.88905 5.19022 4.76522 4.17483C5.93043 4.29001 7.04331 4.66162 8 5.255Z" fill="#9333EA"/>
+                      </svg>
+                    </span>
+                    {%- if block.settings.review_date != blank -%}
+                      <span class="hero-reviews__review-date">{{ block.settings.review_date }}</span>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <div class="hero-reviews__navigation">
+            <button class="hero-reviews__nav-button hero-reviews__nav-button--prev" aria-label="Previous review">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <button class="hero-reviews__nav-button hero-reviews__nav-button--next" aria-label="Next review">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="hero-reviews__pagination swiper-pagination"></div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero with Reviews",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Lorem ipsum dolor sit amet"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut."
+    },
+    {
+      "type": "text",
+      "id": "button_title",
+      "label": "Button Title",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "sublink_text",
+      "label": "Sublink Text",
+      "default": "Over 100,000+ Happy Customers"
+    },
+    {
+      "type": "url",
+      "id": "sublink_url",
+      "label": "Sublink URL"
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main Image"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop Padding Bottom",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Padding Top",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Padding Bottom",
+      "default": 30
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "review_title",
+          "label": "Review Title",
+          "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+        },
+        {
+          "type": "range",
+          "id": "review_count",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Review Rating",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "review_author",
+          "label": "Review Author",
+          "default": "Lorem ipsum"
+        },
+        {
+          "type": "text",
+          "id": "review_date",
+          "label": "Review Date",
+          "default": "22/09/1996"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero with Reviews",
+      "blocks": [
+      ]
+    }
+  ]
+}
+{% endschema %}
